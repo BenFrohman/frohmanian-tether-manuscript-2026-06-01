@@ -11,7 +11,7 @@
     "MirrorMetriplectic.mirror_principle",
     "MirrorMetriplectic.conditional_regularity"
   ],
-  "lock_region_sha256": "7c42e1c106cd794738918f74160aad76fd6f008bae5862fccf0d8673412f1522",
+  "lock_region_sha256": "24bd9694dcb7201f733418ec332ed209bb0f0bf521522ce7c58d05490f1169fa",
   "draft_dirs": [],
   "lean_roots": [
     "MirrorMetriplectic"

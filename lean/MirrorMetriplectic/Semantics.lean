@@ -211,8 +211,9 @@ def paper_claim : Prop :=
 theorem intended_correspondence : formal_claim ↔ paper_claim := by
   unfold formal_claim paper_claim
   refine and_congr ?_ (and_congr ?_ (and_congr ?_ (and_congr ?_ (and_congr ?_ ?_))))
-  · -- Lemma lem:sym (a), (b): norm and inner product in coordinates
-    simp [integrand_coords]
+  · -- Lemma lem:sym (a), (b): norm and inner product in coordinates. Rewrite with
+    -- `integrand_coords` first, so the self-pairing `⟪δu, δu⟫` is not turned into `‖δu‖ ^ 2`.
+    simp only [integrand_coords, iff_self]
   · -- Lemma lem:sym (c)
     constructor
     · intro h V Ω g hΩ hg
