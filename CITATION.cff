@@ -13,3 +13,7 @@ date-released: "2026-06-01"
 license: "Apache-2.0"
 repository-code: "https://github.com/BenFrohman/frohmanian-tether-manuscript-2026-06-01"
 url: "https://doi.org/10.5281/zenodo.23629499"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.23629498
+    description: 'Zenodo concept DOI (all versions): The Frohmanian Tether for 3D Navier-Stokes: Part I, Geometry on Coadjoint Orbits; Part II, Conditional Regularity and an Audit'
