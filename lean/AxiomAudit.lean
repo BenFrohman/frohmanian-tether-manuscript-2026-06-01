@@ -16,8 +16,6 @@ import May16June1Tether.Semantics
 Machine-checked Lean 4 module.
 -/
 
-set_option pp.width 200
-
 open MirrorMetriplectic
 #print axioms energy_conserved
 #print axioms entropy_monotone
