@@ -7,6 +7,9 @@ Authors: Benjamin Stanley Frohman
 import MirrorMetriplectic.Basic
 import MirrorMetriplectic.PaperResults
 import MirrorMetriplectic.Semantics
+import May16June1Tether.Torus3
+import May16June1Tether.May16Claims
+import May16June1Tether.Semantics
 
 /-!
 # lean.StrictAxiomAudit
@@ -38,7 +41,7 @@ mathematics or physics they are named after.
 elab "#strict_library_audit" : command => do
   let env ← getEnv
   let std : List Name := [``propext, ``Classical.choice, ``Quot.sound]
-  let prefixes : List Name := [`MirrorMetriplectic]
+  let prefixes : List Name := [`MirrorMetriplectic, `May16June1Tether]
   let excluded : List Name := []
   let mut nThm := 0
   let mut nDecl := 0

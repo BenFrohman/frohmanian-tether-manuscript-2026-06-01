@@ -23,3 +23,8 @@ require mathlib from git
 lean_lib «MirrorMetriplectic» where
   roots := #[`MirrorMetriplectic.Basic, `MirrorMetriplectic.PaperResults,
     `MirrorMetriplectic.Semantics]
+
+@[default_target]
+lean_lib «May16June1Tether» where
+  roots := #[`May16June1Tether.Torus3, `May16June1Tether.May16Claims,
+    `May16June1Tether.Semantics]
