@@ -12,15 +12,15 @@ jobs:
       - uses: leanprover/lean-action@v1
         with: {lake-package-directory: lean, use-mathlib-cache: true}
       - name: No sorry / native_decide
-        run: "! grep -rnE 'sorry|native_decide|^axiom' lean/MirrorMetriplectic"
+        run: "! grep -rnE 'sorry|native_decide|^axiom' lean/MirrorMetriplectic lean/May16June1Tether"
       - name: Axiom audit
         working-directory: lean
         run: |
           lake env lean AxiomAudit.lean | tee audit.txt
-          ! grep -vE "\[propext, Classical.choice, Quot.sound\]" audit.txt | grep axioms
+          python3 -c 'import re, sys; txt = re.sub(r",\s*\n\s*", ", ", open("audit.txt").read()); bad = [l for l in txt.splitlines() if "depends on axioms:" in l and "[propext, Classical.choice, Quot.sound]" not in l]; assert not bad, bad'
       - name: Forbidden tokens, comment-aware, with audit coverage check
         working-directory: lean
-        run: python3 scripts/check_forbidden_tokens.py --require-imported-by StrictAxiomAudit.lean MirrorMetriplectic
+        run: python3 scripts/check_forbidden_tokens.py --require-imported-by StrictAxiomAudit.lean MirrorMetriplectic May16June1Tether
       - name: Strict whole-library axiom audit (every declaration)
         working-directory: lean
         run: |
